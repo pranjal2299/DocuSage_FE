@@ -21,7 +21,7 @@ export default function Home() {
   const handleViewChange = (view: 'chat' | 'upload') => {
     setCurrentView(view)
     // Close sidebar on mobile when changing views
-    if (window.innerWidth < 768) {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
       setSidebarOpen(false)
     }
   }
