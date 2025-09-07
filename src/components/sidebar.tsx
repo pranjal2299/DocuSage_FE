@@ -1,12 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { MessageSquarePlus, History, Settings, X } from 'lucide-react'
+import { MessageSquarePlus, History, Settings, X, Upload } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 
 interface SidebarProps {
   isOpen: boolean
   onClose: () => void
+  currentView: 'chat' | 'upload'
+  onViewChange: (view: 'chat' | 'upload') => void
 }
 
 const sidebarVariants = {
@@ -43,11 +45,12 @@ const overlayVariants = {
   }
 }
 
-export function Sidebar({ isOpen, onClose }: SidebarProps) {
+export function Sidebar({ isOpen, onClose, currentView, onViewChange }: SidebarProps) {
   const menuItems = [
-    { icon: MessageSquarePlus, label: 'New Chat', active: true },
-    { icon: History, label: 'History', active: false },
-    { icon: Settings, label: 'Settings', active: false },
+    { icon: Upload, label: 'Upload Documents', view: 'upload' as const, active: currentView === 'upload' },
+    { icon: MessageSquarePlus, label: 'New Chat', view: 'chat' as const, active: currentView === 'chat' },
+    { icon: History, label: 'History', view: null, active: false },
+    { icon: Settings, label: 'Settings', view: null, active: false },
   ]
 
   return (
@@ -85,6 +88,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     key={index}
                     variant={item.active ? "secondary" : "ghost"}
                     className="w-full justify-start"
+                    onClick={() => {
+                      if (item.view) {
+                        onViewChange(item.view)
+                      }
+                    }}
                   >
                     <Icon className="mr-3 h-4 w-4" />
                     {item.label}
