@@ -7,6 +7,30 @@ const nextConfig: NextConfig = {
       allowedOrigins: ["*"]
     }
   },
+  // Allow dev origins for Replit environment
+  allowedDevOrigins: ["*"],
+  // Allow cross-origin requests from Replit domains
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+          {
+            key: 'Access-Control-Allow-Methods',
+            value: 'GET, POST, PUT, DELETE, OPTIONS',
+          },
+          {
+            key: 'Access-Control-Allow-Headers',
+            value: 'Content-Type, Authorization',
+          },
+        ],
+      },
+    ]
+  },
   // Configure for development in Replit
   async rewrites() {
     return []
