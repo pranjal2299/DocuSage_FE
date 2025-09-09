@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { ThemeToggle } from "./theme-toggle"
 
 interface NavbarProps {
   onMenuClick: () => void
@@ -36,7 +37,10 @@ export function Navbar({ onMenuClick }: NavbarProps) {
           </div>
         </div>
         
-        <DropdownMenu>
+        <div className="flex items-center space-x-2">
+          <ThemeToggle />
+          
+          <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-8 w-8 rounded-full">
               <Avatar className="h-8 w-8">
@@ -65,6 +69,7 @@ export function Navbar({ onMenuClick }: NavbarProps) {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        </div>
       </div>
     </header>
   )
